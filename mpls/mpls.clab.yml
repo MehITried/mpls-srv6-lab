@@ -1,0 +1,192 @@
+name: mpls
+
+topology:
+  nodes:
+  
+    # --- Customer Edge (CE) ---
+    CE1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.5.0
+      binds:
+        - ./configs/CE1/frr.conf:/etc/frr/frr.conf
+        - ./configs/CE1/daemons:/etc/frr/daemons
+      exec:
+        - ip route del default dev eth0         #VFR отказывается работать без этого
+
+    CE2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.5.0
+      binds:
+        - ./configs/CE2/frr.conf:/etc/frr/frr.conf
+        - ./configs/CE2/daemons:/etc/frr/daemons
+      exec:
+        - ip route del default dev eth0
+
+    CE3:
+      kind: linux
+      image: quay.io/frrouting/frr:10.5.0
+      binds:
+        - ./configs/CE3/frr.conf:/etc/frr/frr.conf
+        - ./configs/CE3/daemons:/etc/frr/daemons
+      exec:
+        - ip route del default dev eth0
+
+    CE4:
+      kind: linux
+      image: quay.io/frrouting/frr:10.5.0
+      binds:
+        - ./configs/CE4/frr.conf:/etc/frr/frr.conf
+        - ./configs/CE4/daemons:/etc/frr/daemons
+      exec:
+        - ip route del default dev eth0
+
+    
+
+
+    # --- Provider Edge (PE) ---
+    PE1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.5.0
+      binds:
+        - ./configs/PE1/frr.conf:/etc/frr/frr.conf
+        - ./configs/PE1/daemons:/etc/frr/daemons
+      exec:
+        - sysctl -w net.mpls.platform_labels=1000000
+        - sysctl -w net.mpls.conf.lo.input=1
+        - sysctl -w net.mpls.conf.eth2.input=1
+        - sysctl -w net.mpls.conf.eth3.input=1
+        - sysctl -w net.mpls.conf.eth4.input=1
+
+        - ip link add CUSTOMER type vrf table 10    #создаем вирт интерфейс типа vrf и привяз к таблице номер 10
+        - ip link set dev CUSTOMER up               
+        - ip link set dev eth1 master CUSTOMER      #vrf - глав для eth1, теперь весь трафик на нем идет через таблицу 10
+
+        - sysctl -w net.ipv4.conf.all.rp_filter=0    #ядро убунту когда видит что на eth2-4 прилетает пакет он сомтрит клинетские маршруты, а их нет -> пакет идет нафиг
+        - sysctl -w net.ipv4.conf.default.rp_filter=0
+        - sysctl -w net.ipv4.conf.eth1.rp_filter=0
+        - sysctl -w net.ipv4.conf.CUSTOMER.rp_filter=0
+        - vtysh -b
+
+    PE2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.5.0
+      binds:
+        - ./configs/PE2/frr.conf:/etc/frr/frr.conf
+        - ./configs/PE2/daemons:/etc/frr/daemons
+      exec:
+        - sysctl -w net.mpls.platform_labels=1000000
+        - sysctl -w net.mpls.conf.lo.input=1
+        - sysctl -w net.mpls.conf.eth2.input=1
+        - sysctl -w net.mpls.conf.eth3.input=1
+        - sysctl -w net.mpls.conf.eth4.input=1
+
+        - ip link add CUSTOMER type vrf table 10
+        - ip link set dev CUSTOMER up               
+        - ip link set dev eth1 master CUSTOMER  
+
+        - sysctl -w net.ipv4.conf.all.rp_filter=0
+        - sysctl -w net.ipv4.conf.default.rp_filter=0
+        - sysctl -w net.ipv4.conf.eth1.rp_filter=0
+        - sysctl -w net.ipv4.conf.CUSTOMER.rp_filter=0
+        - vtysh -b
+
+    PE3:
+      kind: linux
+      image: quay.io/frrouting/frr:10.5.0
+      binds:
+        - ./configs/PE3/frr.conf:/etc/frr/frr.conf
+        - ./configs/PE3/daemons:/etc/frr/daemons
+      exec:
+        - sysctl -w net.mpls.platform_labels=1000000
+        - sysctl -w net.mpls.conf.lo.input=1
+        - sysctl -w net.mpls.conf.eth2.input=1
+        - sysctl -w net.mpls.conf.eth3.input=1
+        - sysctl -w net.mpls.conf.eth4.input=1
+
+        - ip link add CUSTOMER type vrf table 10
+        - ip link set dev CUSTOMER up               
+        - ip link set dev eth1 master CUSTOMER  
+
+        - sysctl -w net.ipv4.conf.all.rp_filter=0
+        - sysctl -w net.ipv4.conf.default.rp_filter=0
+        - sysctl -w net.ipv4.conf.eth1.rp_filter=0
+        - sysctl -w net.ipv4.conf.CUSTOMER.rp_filter=0
+        - vtysh -b
+
+    PE4:
+      kind: linux
+      image: quay.io/frrouting/frr:10.5.0
+      binds:
+        - ./configs/PE4/frr.conf:/etc/frr/frr.conf
+        - ./configs/PE4/daemons:/etc/frr/daemons
+      exec:
+        - sysctl -w net.mpls.platform_labels=1000000
+        - sysctl -w net.mpls.conf.lo.input=1
+        - sysctl -w net.mpls.conf.eth2.input=1
+        - sysctl -w net.mpls.conf.eth3.input=1
+        - sysctl -w net.mpls.conf.eth4.input=1
+
+        - ip link add CUSTOMER type vrf table 10
+        - ip link set dev CUSTOMER up               
+        - ip link set dev eth1 master CUSTOMER  
+
+        - sysctl -w net.ipv4.conf.all.rp_filter=0
+        - sysctl -w net.ipv4.conf.default.rp_filter=0
+        - sysctl -w net.ipv4.conf.eth1.rp_filter=0
+        - sysctl -w net.ipv4.conf.CUSTOMER.rp_filter=0
+        - vtysh -b
+
+
+    # --- Provider (P) ---
+    P1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.5.0
+      binds:
+        - ./configs/P1/frr.conf:/etc/frr/frr.conf
+        - ./configs/P1/daemons:/etc/frr/daemons
+      exec:
+        - sysctl -w net.mpls.platform_labels=1000000
+        - sysctl -w net.mpls.conf.lo.input=1
+        - sysctl -w net.mpls.conf.eth1.input=1
+        - sysctl -w net.mpls.conf.eth2.input=1
+        - sysctl -w net.mpls.conf.eth3.input=1
+        - sysctl -w net.mpls.conf.eth4.input=1
+
+    P2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.5.0
+      binds:
+        - ./configs/P2/frr.conf:/etc/frr/frr.conf
+        - ./configs/P2/daemons:/etc/frr/daemons
+      exec:
+        - sysctl -w net.mpls.platform_labels=1000000
+        - sysctl -w net.mpls.conf.lo.input=1
+        - sysctl -w net.mpls.conf.eth1.input=1
+        - sysctl -w net.mpls.conf.eth2.input=1
+        - sysctl -w net.mpls.conf.eth3.input=1
+        - sysctl -w net.mpls.conf.eth4.input=1
+
+
+  links:
+    # --- CE-PE ---
+    - endpoints: ["CE1:eth1", "PE1:eth1"]
+    - endpoints: ["CE2:eth1", "PE2:eth1"]
+    - endpoints: ["CE3:eth1", "PE3:eth1"]
+    - endpoints: ["CE4:eth1", "PE4:eth1"]
+
+    # --- PE-P ---
+    - endpoints: ["PE1:eth2", "P1:eth1"]      # Прямые соединения 
+    - endpoints: ["PE2:eth2", "P1:eth2"]
+    - endpoints: ["PE3:eth2", "P2:eth1"]
+    - endpoints: ["PE4:eth2", "P2:eth2"]
+
+    - endpoints: ["PE1:eth4", "P2:eth3"]      # Диагональные соединения
+    - endpoints: ["PE2:eth4", "P2:eth4"]
+    - endpoints: ["PE3:eth4", "P1:eth3"]
+    - endpoints: ["PE4:eth4", "P1:eth4"]
+
+    # --- PE-PE ---
+    - endpoints: ["PE1:eth3", "PE3:eth3"]     # Параллельные соединения
+    - endpoints: ["PE2:eth3", "PE4:eth3"]
+
+
