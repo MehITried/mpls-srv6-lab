@@ -1,2 +1,10 @@
 64bit/
 cl/
+# Containerlab runtime artifacts
+.tls/
+.state.clab.yaml
+ansible-inventory.yml
+authorized_keys
+nornir-simple-inventory.yml
+topology-data.json
+clab-*/
