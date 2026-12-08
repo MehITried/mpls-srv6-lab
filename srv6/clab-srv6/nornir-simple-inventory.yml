@@ -3,49 +3,49 @@ CE1:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.19
+    hostname: 172.20.20.9
 CE2:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.12
+    hostname: 172.20.20.2
 CE3:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.13
+    hostname: 172.20.20.3
 CE4:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.14
+    hostname: 172.20.20.4
 P1:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.15
+    hostname: 172.20.20.5
 P2:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.16
+    hostname: 172.20.20.6
 PE1:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.20
+    hostname: 172.20.20.7
 PE2:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.17
+    hostname: 172.20.20.10
 PE3:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.21
+    hostname: 172.20.20.8
 PE4:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.18
+    hostname: 172.20.20.11

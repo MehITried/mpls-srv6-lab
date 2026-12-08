@@ -60,9 +60,10 @@ topology:
         - ip link add CUSTOMER type vrf table 10    #создаем вирт интерфейс типа vrf и привяз к таблице номер 10
         - ip link set dev CUSTOMER up               
         - ip link set dev eth1 master CUSTOMER      #vrf - глав для eth1, теперь весь трафик на нем идет через таблицу 10
+        - sysctl -w net.vrf.strict_mode=1           #чтобы при промахе table 10 мы не перепрыгнули на таблицу main внешнего устройства
 
-        - sysctl -w net.ipv4.conf.all.rp_filter=0    #ядро убунту когда видит что на eth2-4 прилетает пакет он сомтрит клинетские маршруты, а их нет -> пакет идет нафиг
-        - sysctl -w net.ipv4.conf.default.rp_filter=0
+        - sysctl -w net.ipv4.conf.all.rp_filter=0         #rp_filter=1 блокирует приход трафика на один интерфейс и выход с другого
+        - sysctl -w net.ipv4.conf.default.rp_filter=0     #работает для новых интерфейсов, старыве вручную переключать надо
         - sysctl -w net.ipv4.conf.eth1.rp_filter=0
         - sysctl -w net.ipv4.conf.CUSTOMER.rp_filter=0
         - vtysh -b
@@ -83,6 +84,7 @@ topology:
         - ip link add CUSTOMER type vrf table 10
         - ip link set dev CUSTOMER up               
         - ip link set dev eth1 master CUSTOMER  
+        - sysctl -w net.vrf.strict_mode=1
 
         - sysctl -w net.ipv4.conf.all.rp_filter=0
         - sysctl -w net.ipv4.conf.default.rp_filter=0
@@ -106,6 +108,7 @@ topology:
         - ip link add CUSTOMER type vrf table 10
         - ip link set dev CUSTOMER up               
         - ip link set dev eth1 master CUSTOMER  
+        - sysctl -w net.vrf.strict_mode=1
 
         - sysctl -w net.ipv4.conf.all.rp_filter=0
         - sysctl -w net.ipv4.conf.default.rp_filter=0
@@ -129,6 +132,7 @@ topology:
         - ip link add CUSTOMER type vrf table 10
         - ip link set dev CUSTOMER up               
         - ip link set dev eth1 master CUSTOMER  
+        - sysctl -w net.vrf.strict_mode=1
 
         - sysctl -w net.ipv4.conf.all.rp_filter=0
         - sysctl -w net.ipv4.conf.default.rp_filter=0

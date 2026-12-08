@@ -8,22 +8,22 @@ all:
     linux:
       hosts:
         clab-mpls-CE1:
-          ansible_host: 172.20.20.7
+          ansible_host: 172.20.20.12
         clab-mpls-CE2:
-          ansible_host: 172.20.20.8
+          ansible_host: 172.20.20.13
         clab-mpls-CE3:
-          ansible_host: 172.20.20.2
+          ansible_host: 172.20.20.15
         clab-mpls-CE4:
-          ansible_host: 172.20.20.3
+          ansible_host: 172.20.20.16
         clab-mpls-P1:
-          ansible_host: 172.20.20.4
+          ansible_host: 172.20.20.14
         clab-mpls-P2:
-          ansible_host: 172.20.20.5
+          ansible_host: 172.20.20.17
         clab-mpls-PE1:
-          ansible_host: 172.20.20.9
+          ansible_host: 172.20.20.18
         clab-mpls-PE2:
-          ansible_host: 172.20.20.10
+          ansible_host: 172.20.20.19
         clab-mpls-PE3:
-          ansible_host: 172.20.20.11
+          ansible_host: 172.20.20.20
         clab-mpls-PE4:
-          ansible_host: 172.20.20.6
+          ansible_host: 172.20.20.21

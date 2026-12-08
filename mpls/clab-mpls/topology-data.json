@@ -6,7 +6,7 @@
       "prefix": "clab",
       "mgmt": {
         "network": "clab",
-        "bridge": "br-f700651b8edf",
+        "bridge": "br-d03f93f30ec9",
         "ipv4-subnet": "172.20.20.0/24",
         "ipv4-gw": "172.20.20.1",
         "ipv6-subnet": "3fff:172:20:20::/64",
@@ -18,7 +18,7 @@
       }
     }
   },
-  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHS8pYXHDtNce1PNVPyBoja3rcWQPUNuz0/HRV1QHaQV","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDYDHRkKzGkaSdHZl43RTvRxnxp8cF4IfVz3v2fC+oCcKr7lFCkkc7QjKVJtrG3b9wxu0z87AQ0CMpMF7TvWCBaUKn9oON0Ic44TMPC/nTdcNCJGUny5KcFPZPe/oC9Fpy1ltsxgWr68u0TqO0vqjqk57pWqIp1bhmV0J+7m0XjBLrt4x26PYlvFBT9rIU7ku9jO+78ql2c3VfwUHnYYc1qNiPmZvtSXBRbQk2dGaSZ2iIOE/4zDCVJf+bnoxmnj7b6vc07gCiSqshHrAmbF52KiFH0oH1PMmyv+BuNx0dU6GDFeIr49MUkVPD+Wz+WWao55pVEgEtMlnyHRo8xeGRr","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG+ABeI2E17ajU9ipoL1N7/iLNPev8qtSryvoohSkvg1"],
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG+ABeI2E17ajU9ipoL1N7/iLNPev8qtSryvoohSkvg1","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILtxtkaTY//4OuZnNMWkCB+L3gaQP/I7Rh0xvOw0cxMi","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHS8pYXHDtNce1PNVPyBoja3rcWQPUNuz0/HRV1QHaQV","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDYDHRkKzGkaSdHZl43RTvRxnxp8cF4IfVz3v2fC+oCcKr7lFCkkc7QjKVJtrG3b9wxu0z87AQ0CMpMF7TvWCBaUKn9oON0Ic44TMPC/nTdcNCJGUny5KcFPZPe/oC9Fpy1ltsxgWr68u0TqO0vqjqk57pWqIp1bhmV0J+7m0XjBLrt4x26PYlvFBT9rIU7ku9jO+78ql2c3VfwUHnYYc1qNiPmZvtSXBRbQk2dGaSZ2iIOE/4zDCVJf+bnoxmnj7b6vc07gCiSqshHrAmbF52KiFH0oH1PMmyv+BuNx0dU6GDFeIr49MUkVPD+Wz+WWao55pVEgEtMlnyHRo8xeGRr"],
   "nodes": {
     "CE1": {
       "index": "0",
@@ -31,13 +31,13 @@
       "image": "quay.io/frrouting/frr:10.5.0",
       "mgmt-net": "clab",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-address": "172.20.20.12",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-address": "3fff:172:20:20::c",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-f700651b8edf",
+        "clab-mgmt-net-bridge": "br-d03f93f30ec9",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/mehltried/study/asvk/3_kurs/mpls/clab-mpls/CE1",
@@ -62,13 +62,13 @@
       "image": "quay.io/frrouting/frr:10.5.0",
       "mgmt-net": "clab",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.8",
+      "mgmt-ipv4-address": "172.20.20.13",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::8",
+      "mgmt-ipv6-address": "3fff:172:20:20::d",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-f700651b8edf",
+        "clab-mgmt-net-bridge": "br-d03f93f30ec9",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/mehltried/study/asvk/3_kurs/mpls/clab-mpls/CE2",
@@ -93,13 +93,13 @@
       "image": "quay.io/frrouting/frr:10.5.0",
       "mgmt-net": "clab",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-address": "172.20.20.15",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-address": "3fff:172:20:20::f",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-f700651b8edf",
+        "clab-mgmt-net-bridge": "br-d03f93f30ec9",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/mehltried/study/asvk/3_kurs/mpls/clab-mpls/CE3",
@@ -124,13 +124,13 @@
       "image": "quay.io/frrouting/frr:10.5.0",
       "mgmt-net": "clab",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-address": "172.20.20.16",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-address": "3fff:172:20:20::10",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-f700651b8edf",
+        "clab-mgmt-net-bridge": "br-d03f93f30ec9",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/mehltried/study/asvk/3_kurs/mpls/clab-mpls/CE4",
@@ -155,13 +155,13 @@
       "image": "quay.io/frrouting/frr:10.5.0",
       "mgmt-net": "clab",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-address": "172.20.20.14",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-address": "3fff:172:20:20::e",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-f700651b8edf",
+        "clab-mgmt-net-bridge": "br-d03f93f30ec9",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/mehltried/study/asvk/3_kurs/mpls/clab-mpls/P1",
@@ -186,13 +186,13 @@
       "image": "quay.io/frrouting/frr:10.5.0",
       "mgmt-net": "clab",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-address": "172.20.20.17",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-address": "3fff:172:20:20::11",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-f700651b8edf",
+        "clab-mgmt-net-bridge": "br-d03f93f30ec9",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/mehltried/study/asvk/3_kurs/mpls/clab-mpls/P2",
@@ -217,13 +217,13 @@
       "image": "quay.io/frrouting/frr:10.5.0",
       "mgmt-net": "clab",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.9",
+      "mgmt-ipv4-address": "172.20.20.18",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::9",
+      "mgmt-ipv6-address": "3fff:172:20:20::12",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-f700651b8edf",
+        "clab-mgmt-net-bridge": "br-d03f93f30ec9",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/mehltried/study/asvk/3_kurs/mpls/clab-mpls/PE1",
@@ -248,13 +248,13 @@
       "image": "quay.io/frrouting/frr:10.5.0",
       "mgmt-net": "clab",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.10",
+      "mgmt-ipv4-address": "172.20.20.19",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::a",
+      "mgmt-ipv6-address": "3fff:172:20:20::13",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-f700651b8edf",
+        "clab-mgmt-net-bridge": "br-d03f93f30ec9",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/mehltried/study/asvk/3_kurs/mpls/clab-mpls/PE2",
@@ -279,13 +279,13 @@
       "image": "quay.io/frrouting/frr:10.5.0",
       "mgmt-net": "clab",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.11",
+      "mgmt-ipv4-address": "172.20.20.20",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::b",
+      "mgmt-ipv6-address": "3fff:172:20:20::14",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-f700651b8edf",
+        "clab-mgmt-net-bridge": "br-d03f93f30ec9",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/mehltried/study/asvk/3_kurs/mpls/clab-mpls/PE3",
@@ -310,13 +310,13 @@
       "image": "quay.io/frrouting/frr:10.5.0",
       "mgmt-net": "clab",
       "mgmt-intf": "",
-      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-address": "172.20.20.21",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-address": "3fff:172:20:20::15",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
-        "clab-mgmt-net-bridge": "br-f700651b8edf",
+        "clab-mgmt-net-bridge": "br-d03f93f30ec9",
         "clab-node-group": "",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/mehltried/study/asvk/3_kurs/mpls/clab-mpls/PE4",
@@ -337,13 +337,13 @@
         "a": {
           "node": "CE1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:82:e3:e4",
+          "mac": "aa:c1:ab:e5:2f:38",
           "peer": "z"
         },
         "z": {
           "node": "PE1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:6d:e7:74",
+          "mac": "aa:c1:ab:e7:a0:81",
           "peer": "a"
         }
       }
@@ -353,13 +353,13 @@
         "a": {
           "node": "CE2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:18:91:4a",
+          "mac": "aa:c1:ab:c7:6b:c2",
           "peer": "z"
         },
         "z": {
           "node": "PE2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:dd:7d:38",
+          "mac": "aa:c1:ab:b5:99:25",
           "peer": "a"
         }
       }
@@ -369,13 +369,13 @@
         "a": {
           "node": "CE3",
           "interface": "eth1",
-          "mac": "aa:c1:ab:86:ed:9b",
+          "mac": "aa:c1:ab:5b:00:f9",
           "peer": "z"
         },
         "z": {
           "node": "PE3",
           "interface": "eth1",
-          "mac": "aa:c1:ab:04:e2:a4",
+          "mac": "aa:c1:ab:11:7c:6e",
           "peer": "a"
         }
       }
@@ -385,13 +385,13 @@
         "a": {
           "node": "CE4",
           "interface": "eth1",
-          "mac": "aa:c1:ab:81:92:49",
+          "mac": "aa:c1:ab:8a:0e:54",
           "peer": "z"
         },
         "z": {
           "node": "PE4",
           "interface": "eth1",
-          "mac": "aa:c1:ab:d7:56:7c",
+          "mac": "aa:c1:ab:40:c8:47",
           "peer": "a"
         }
       }
@@ -401,13 +401,13 @@
         "a": {
           "node": "PE1",
           "interface": "eth2",
-          "mac": "aa:c1:ab:f8:4d:87",
+          "mac": "aa:c1:ab:59:bb:ae",
           "peer": "z"
         },
         "z": {
           "node": "P1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:09:f8:a3",
+          "mac": "aa:c1:ab:c0:2d:5b",
           "peer": "a"
         }
       }
@@ -417,13 +417,13 @@
         "a": {
           "node": "PE2",
           "interface": "eth2",
-          "mac": "aa:c1:ab:65:71:b2",
+          "mac": "aa:c1:ab:e3:b9:7f",
           "peer": "z"
         },
         "z": {
           "node": "P1",
           "interface": "eth2",
-          "mac": "aa:c1:ab:74:15:1b",
+          "mac": "aa:c1:ab:9d:2d:8e",
           "peer": "a"
         }
       }
@@ -433,13 +433,13 @@
         "a": {
           "node": "PE3",
           "interface": "eth2",
-          "mac": "aa:c1:ab:12:06:19",
+          "mac": "aa:c1:ab:08:e1:1d",
           "peer": "z"
         },
         "z": {
           "node": "P2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:ac:d1:2e",
+          "mac": "aa:c1:ab:df:03:45",
           "peer": "a"
         }
       }
@@ -449,13 +449,13 @@
         "a": {
           "node": "PE4",
           "interface": "eth2",
-          "mac": "aa:c1:ab:71:71:a9",
+          "mac": "aa:c1:ab:34:44:cf",
           "peer": "z"
         },
         "z": {
           "node": "P2",
           "interface": "eth2",
-          "mac": "aa:c1:ab:26:59:fd",
+          "mac": "aa:c1:ab:22:1b:de",
           "peer": "a"
         }
       }
@@ -465,13 +465,13 @@
         "a": {
           "node": "PE1",
           "interface": "eth4",
-          "mac": "aa:c1:ab:85:a5:4f",
+          "mac": "aa:c1:ab:da:62:83",
           "peer": "z"
         },
         "z": {
           "node": "P2",
           "interface": "eth3",
-          "mac": "aa:c1:ab:20:28:3e",
+          "mac": "aa:c1:ab:bc:81:19",
           "peer": "a"
         }
       }
@@ -481,13 +481,13 @@
         "a": {
           "node": "PE2",
           "interface": "eth4",
-          "mac": "aa:c1:ab:d6:e8:7d",
+          "mac": "aa:c1:ab:50:ec:21",
           "peer": "z"
         },
         "z": {
           "node": "P2",
           "interface": "eth4",
-          "mac": "aa:c1:ab:aa:f6:5b",
+          "mac": "aa:c1:ab:5c:68:e0",
           "peer": "a"
         }
       }
@@ -497,13 +497,13 @@
         "a": {
           "node": "PE3",
           "interface": "eth4",
-          "mac": "aa:c1:ab:2f:8d:98",
+          "mac": "aa:c1:ab:67:87:10",
           "peer": "z"
         },
         "z": {
           "node": "P1",
           "interface": "eth3",
-          "mac": "aa:c1:ab:a4:66:d7",
+          "mac": "aa:c1:ab:cb:fe:da",
           "peer": "a"
         }
       }
@@ -513,13 +513,13 @@
         "a": {
           "node": "PE4",
           "interface": "eth4",
-          "mac": "aa:c1:ab:6b:3f:a1",
+          "mac": "aa:c1:ab:cb:d6:68",
           "peer": "z"
         },
         "z": {
           "node": "P1",
           "interface": "eth4",
-          "mac": "aa:c1:ab:63:af:99",
+          "mac": "aa:c1:ab:8a:31:4f",
           "peer": "a"
         }
       }
@@ -529,13 +529,13 @@
         "a": {
           "node": "PE1",
           "interface": "eth3",
-          "mac": "aa:c1:ab:4b:0b:53",
+          "mac": "aa:c1:ab:bc:1d:29",
           "peer": "z"
         },
         "z": {
           "node": "PE3",
           "interface": "eth3",
-          "mac": "aa:c1:ab:90:d7:28",
+          "mac": "aa:c1:ab:24:38:95",
           "peer": "a"
         }
       }
@@ -545,13 +545,13 @@
         "a": {
           "node": "PE2",
           "interface": "eth3",
-          "mac": "aa:c1:ab:56:a6:1b",
+          "mac": "aa:c1:ab:e5:81:93",
           "peer": "z"
         },
         "z": {
           "node": "PE4",
           "interface": "eth3",
-          "mac": "aa:c1:ab:e3:56:9e",
+          "mac": "aa:c1:ab:7a:41:8a",
           "peer": "a"
         }
       }
